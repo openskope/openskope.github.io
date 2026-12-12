@@ -10,5 +10,8 @@
 *.xml
 .DS_Store
 __pycache__/
-/.impeccable/config.local.json
-/.impeccable/hook.cache.json
+
+# Local agent installations, hook settings and audit output.
+/.agents/
+/.codex/
+/.impeccable/
