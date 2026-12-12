@@ -1,9 +1,9 @@
 version: 2
-# Routine checks: Monday and Friday at 09:00 Arizona time.
-# Security alerts and security-update PRs run independently of this schedule.
+# Renovate handles routine version updates. Security updates use a separate limit.
 updates:
   - package-ecosystem: "gomod"
     directory: "/"
+    open-pull-requests-limit: 0
     schedule:
       interval: "cron"
       cronjob: "0 9 * * 1,5"
@@ -11,6 +11,7 @@ updates:
 
   - package-ecosystem: "npm"
     directory: "/"
+    open-pull-requests-limit: 0
     schedule:
       interval: "cron"
       cronjob: "0 9 * * 1,5"
@@ -18,6 +19,7 @@ updates:
 
   - package-ecosystem: "docker"
     directory: "/"
+    open-pull-requests-limit: 0
     schedule:
       interval: "cron"
       cronjob: "0 9 * * 1,5"
@@ -25,6 +27,7 @@ updates:
 
   - package-ecosystem: "github-actions"
     directory: "/"
+    open-pull-requests-limit: 0
     schedule:
       interval: "cron"
       cronjob: "0 9 * * 1,5"

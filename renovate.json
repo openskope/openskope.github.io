@@ -1,0 +1,73 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended"
+  ],
+  "timezone": "America/Phoenix",
+  "schedule": [
+    "* 0-5 * * 1"
+  ],
+  "updateNotScheduled": false,
+  "packageRules": [
+    {
+      "matchDatasources": [
+        "npm"
+      ],
+      "minimumReleaseAge": "3 days"
+    },
+    {
+      "matchManagers": [
+        "npm"
+      ],
+      "matchFileNames": [
+        "package.json"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "groupName": "Site npm minor and patch updates"
+    },
+    {
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "digest"
+      ],
+      "groupName": "GitHub Actions minor, patch and digest updates"
+    },
+    {
+      "description": "Regenerate the Hugo npm workspace during manual toolchain and theme upgrades",
+      "matchManagers": [
+        "npm"
+      ],
+      "matchFileNames": [
+        "packages/hugoautogen/**"
+      ],
+      "enabled": false
+    },
+    {
+      "description": "Update the Hugo version, image digest and supported minimum together",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "ghcr.io/gohugoio/hugo"
+      ],
+      "enabled": false
+    },
+    {
+      "description": "Upgrade Docsy and regenerate its npm workspace together",
+      "matchManagers": [
+        "gomod"
+      ],
+      "matchPackageNames": [
+        "github.com/docsy/docsy/theme"
+      ],
+      "enabled": false
+    }
+  ]
+}
