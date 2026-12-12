@@ -39,9 +39,7 @@ Choose a dataset and study area, then visualize or analyze the data.
 
 ## [SKOPE User Guide]({{< relref "/users-guide" >}}) {#skope-guide-heading}
 
-Follow the released guide from choosing data through visualization and analysis, or jump to a step.
-
-For the updated interface shown above, see the [staging preview guide]({{< relref "/guide-versions/next" >}}).
+Follow the [v2026.12 guide]({{< relref "/guide-versions/v2026.12" >}}) from dataset selection through visualization and analysis, or jump to a step.
 
 </div>
 <div class="skope-use-guide__links">

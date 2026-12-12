@@ -1,7 +1,6 @@
 {{- $catalog := .Site.Params -}}
 {{- $version := .Params.guide_version -}}
 {{- $preview := eq $version "next" -}}
-{{- $previewConfig := index (where $catalog.versions "kind" "next") 0 -}}
 {{- $release := where $catalog.versions "version" $version -}}
 {{- if and (not $preview) (ne (len $release) 1) }}{{ errorf "Unknown user guide version %q" $version }}{{ end -}}
 {{- if not $preview -}}
@@ -14,13 +13,14 @@
 {{- end -}}
 <aside class="skope-guide-version" aria-label="Guide version">
   {{- if $preview }}
+    {{- $previewConfig := index (where $catalog.versions "kind" "next") 0 -}}
     <p><strong>Staging preview</strong> · after SKOPE {{ $previewConfig.base_release }}</p>
     <p>Draft instructions for <a href="https://staging.openskope.org/">staging.openskope.org</a>, build <code>{{ $previewConfig.app_build }}</code>. This is not the released guide.</p>
   {{- else if eq (index $release 0).kind "deployment" }}
     <p><strong>Production guide</strong> · <a href="https://github.com/openskope/skopeui/tree/{{ (index $release 0).app_revision }}">SKOPE build {{ substr (index $release 0).app_revision 0 7 }}</a></p>
   {{- else }}
     <p><strong>Guide for SKOPE {{ $version }}</strong> · released interface</p>
-    <p>These instructions describe the {{ $version }} interface. <a href="https://github.com/openskope/skopeui/tree/{{ (index $release 0).app_revision }}">View the release source</a>.</p>
+    <p>This guide covers <a href="https://github.com/openskope/skopeui/tree/{{ (index $release 0).app_revision }}">app build {{ substr (index $release 0).app_revision 0 7 }}</a>.</p>
   {{- end }}
   {{ partial "skope/guide-version-menu.html" . }}
 </aside>

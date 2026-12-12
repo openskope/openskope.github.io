@@ -100,7 +100,7 @@ Optional `width`, `align` (`left`, `right`, `center`), `class`, `image-class`,
 `link` and `eager=true` parameters control display without duplicating HTML.
 Keep archived media in place; `link` can point to an original image URL.
 
-User guides use release-specific CalVer snapshots and a separate staging preview.
+User guides use release-specific CalVer snapshots. The current guide covers the deployed interface.
 See [guide versioning](docs/user-guide-versioning.md) for the Docsy selector,
 release metadata and publishing process.
 

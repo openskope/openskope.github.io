@@ -9,8 +9,9 @@ turn a Git describe string into a release number.
 - `/users-guide/` always renders the latest **published guide**, from one frozen
   release source. Existing anchors and `/skope-users-guide/` continue working.
 - `/users-guide/v2023.10/` is the fixed snapshot for the released 2023 interface.
-- `/users-guide/next/` is the clearly labeled staging preview. It names the base
-  CalVer release, exact build and full app commit; it is not a released guide.
+- `/users-guide/v2026.12/` is the current guide for the deployed app. The December
+  guide uses the planned release number ahead of the app tag and pins the
+  verified production commit. The former preview URL `/users-guide/next/` redirects here.
 
 On 2026-12-11 the production footer identified UI commit
 `93921329e3ce39a4e92d934b38fd1a78e9358ea0`, an untagged descendant of
