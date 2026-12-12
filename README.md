@@ -4,6 +4,8 @@ Hugo/Docsy site for **www.openskope.org**, seeded from the existing WordPress
 export. The SKOPE application remains a separate service at
 <https://app.openskope.org>.
 
+**Editing the user guide?** [Copy the coding agent prompt](docs/user-guide-versioning.md#update-the-current-user-guide-with-a-coding-agent).
+
 ## Local development
 
 Install Git, Make, Docker and Docker Compose. Run from the repository root:

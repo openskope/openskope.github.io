@@ -4,6 +4,30 @@ SKOPE uses CalVer. Match real app tags exactly: `vYYYY.MM`, with an optional
 numeric release suffix such as `v2026.11.1`. Do not substitute SemVer labels or
 turn a Git describe string into a release number.
 
+## Update the current user guide with a coding agent
+
+Use the copy button on the prompt below. Paste it into a coding agent opened
+in this repository and replace the bracketed line with your edit.
+
+```text
+Update the current SKOPE user guide.
+
+[Paste the section heading and your proposed wording here.]
+
+Find the current guide through guide_latest_released in hugo.yaml. Edit that
+version and preserve its section IDs. Keep my wording and scientific meaning.
+Check units and recalculate numerical examples. For claims about app limits,
+verify what production enforces and identify any approximate examples.
+If the evidence conflicts with my text or a correction would change its
+scientific meaning, pause before editing. Explain the discrepancy and
+suggest wording I can review.
+
+Follow the correction and validation instructions in docs/user-guide-versioning.md
+and the commit guidance in AGENTS.md. Check the revised passage at both the
+stable and versioned guide URLs in the rendered site. Make one local commit
+and report the final wording, checks and commit ID. Leave publication to me.
+```
+
 ## Reader URLs
 
 - `/users-guide/` always renders the latest **published guide**, from one frozen
