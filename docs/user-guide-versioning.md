@@ -12,9 +12,17 @@ turn a Git describe string into a release number.
 - `/users-guide/next/` is the clearly labeled staging preview. It names the base
   CalVer release, exact build and full app commit; it is not a released guide.
 
-The observed production app reports `v2023.10-4-g3189`; staging reports
-`v2026.11.1-6-gbd11a16`. The existing authored guide matches the 2023 interface.
+On 2026-12-11 the production footer identified UI commit
+`93921329e3ce39a4e92d934b38fd1a78e9358ea0`, an untagged descendant of
+`v2026.11.1`. Its frozen guide uses `/users-guide/build-9392132/`.
+For an untagged deployment, use a deployment entry keyed by the pinned commit.
 A newer Git tag alone does not publish or approve a new guide.
+
+A production PaleoCAR V3 annual precipitation request for 1900 with a 500 × 500
+cell window centered near 36.8° N completed successfully and reported 250,000
+cells over 171,695 km². A 501 × 500 window returned HTTP 422 and a maximum
+of 250,000 cells. At 36° N a 30-arc-second cell covers about 0.69 km², giving
+roughly 173,000 km² for the maximum window.
 
 ## Hugo and Docsy ownership
 
@@ -41,15 +49,17 @@ it. No app checkout, runtime fetch or app build is required by the website.
 
 ## Publishing a guide for a release
 
-1. Finish the staging guide against an actual CalVer tag and full app commit.
+1. Verify the deployed app commit. Use its exact CalVer tag when available.
+   For an untagged production build, use `build-<first seven commit characters>`
+   as the version key and set `kind: deployment` in the catalog.
    Check selection/import, metadata, visualization, analysis, downloads, restore,
    responsive navigation, uncertainty caveats and scientific explanations.
-2. Copy the reviewed guide into `content/guide-versions/<tag>/index.md`, set its
-   permanent URL to `/users-guide/<tag>/`, and set `guide_version` to the tag.
+2. Copy the reviewed guide into `content/guide-versions/<version>/index.md`, set its
+   permanent URL to `/users-guide/<version>/`, and set `guide_version` to the version key.
    Update its title and remove completed draft-review notices. Retain established
    section IDs. Record actual screenshots under dated asset
    names; retain their staging/release provenance and map attribution.
-3. Add a Docsy `params.versions` entry with the exact tag, full `app_revision`,
+3. Add a Docsy `params.versions` entry with the version key, full `app_revision`,
    permanent URL, `guide_page` and `content_sha256`. The checksum covers the
    Markdown body after front matter, with surrounding whitespace trimmed.
 4. After review, advance `guide_latest_released`. The stable URL now renders

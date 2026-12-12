@@ -12,12 +12,19 @@ params:
   # Only the user guide is versioned; app releases use CalVer.
   version_menu: User Guide
   version_menu_pagelinks: false
-  guide_latest_released: v2023.10
+  guide_latest_released: build-9392132
   versions:
     - name: Current user guide
       kind: latest
       url: /users-guide/
       guide_page: /users-guide
+    - name: Production build 9392132
+      kind: deployment
+      version: build-9392132
+      url: /users-guide/build-9392132/
+      guide_page: /guide-versions/build-9392132
+      app_revision: 93921329e3ce39a4e92d934b38fd1a78e9358ea0
+      content_sha256: 92be04ecbb13161c40fbbdc6c5f9a9049bd5241b58578e13080c4b9984c4fb85
     - version: v2023.10
       url: /users-guide/v2023.10/
       guide_page: /guide-versions/v2023.10

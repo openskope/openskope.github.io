@@ -12,7 +12,7 @@ lastmod: 2026-11-25
 {{< guide-version >}}
 
 This preview follows the updated SKOPE interface. It uses PaleoCAR V3 and the
-Chaco example study area. The [released guide]({{< relref "/users-guide" >}}) remains available for the
+Chaco example study area. The [production guide]({{< relref "/users-guide" >}}) describes the
 interface currently running at [app.openskope.org](https://app.openskope.org/).
 
 ## Using the App {#using-the-app}
