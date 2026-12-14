@@ -21,7 +21,7 @@ A key project effort is [PaleoCAR]({{< relref "/paleocar" >}} "Paleoenvironmenta
 
 ## Python notebook examples
 
-Use the SKOPE API to plot annual precipitation near Chaco. Export the values, request parameters, and dataset release details to CSV.
+Use the SKOPE API to compare reconstructed precipitation near Chaco before, during, and after the twelfth-century drought. Export the annual values, request parameters, and dataset release details to CSV.
 
 - [Jupyter notebook](https://github.com/openskope/skope-api/blob/main/docs/notebooks/chaco-extraction.ipynb)
 - [Marimo demo](https://github.com/openskope/skope-api/blob/main/docs/notebooks/chaco_marimo.py)
