@@ -102,7 +102,9 @@ Optional `width`, `align` (`left`, `right`, `center`), `class`, `image-class`,
 `link` and `eager=true` parameters control display without duplicating HTML.
 Keep archived media in place; `link` can point to an original image URL.
 
-User guides use release-specific CalVer snapshots. The current guide covers the deployed interface.
+User guides use release-specific CalVer snapshots. The
+[v2026.12 user guide](https://www.openskope.org/users-guide/v2026.12/) covers the
+December 2026 release that passed QA in staging and production.
 See [guide versioning](docs/user-guide-versioning.md) for the Docsy selector,
 release metadata and publishing process.
 

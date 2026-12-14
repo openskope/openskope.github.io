@@ -33,9 +33,12 @@ and report the final wording, checks and commit ID. Leave publication to me.
 - `/users-guide/` always renders the latest **published guide**, from one frozen
   release source. Existing anchors and `/skope-users-guide/` continue working.
 - `/users-guide/v2023.10/` is the fixed snapshot for the released 2023 interface.
-- `/users-guide/v2026.12/` is the current guide for the deployed app. The December
-  guide uses the planned release number ahead of the app tag and pins the
-  verified production commit. The former preview URL `/users-guide/next/` redirects here.
+- `/users-guide/v2026.12/` is the current guide for the December 2026 release.
+  The [app](https://github.com/openskope/skopeui/releases/tag/v2026.12) and
+  [API](https://github.com/openskope/skope-api/releases/tag/v2026.12) releases
+  were published on December 12, 2026, and passed QA in staging and production.
+  The guide pins the tagged app commit, `c9fea417016fd705c8fc3c7ba9684cc7830db42d`.
+  The former preview URL `/users-guide/next/` redirects to this guide.
 
 On 2026-12-11 the production footer identified UI commit
 `93921329e3ce39a4e92d934b38fd1a78e9358ea0`, an untagged descendant of
@@ -87,14 +90,17 @@ it. No app checkout, runtime fetch or app build is required by the website.
 3. Add a Docsy `params.versions` entry with the version key, full `app_revision`,
    permanent URL, `guide_page` and `content_sha256`. The checksum covers the
    Markdown body after front matter, with surrounding whitespace trimmed.
-4. After review, advance `guide_latest_released`. The stable URL now renders
-   that frozen body; old snapshot URLs keep their previous content. Update the
-   preview entry for the next development build independently.
+4. After guide review and production verification of the coordinated release,
+   advance `guide_latest_released`. The stable URL now renders that frozen body.
+   Old snapshot URLs keep their previous content. Update the preview entry for
+   the next development build independently.
 5. Run `make check`, a subpath render/site check, and desktop/mobile browser
    checks of the native dropdown, deep links and both release/preview content.
-6. After guide publication, pin the matching app release's help links to its
-   snapshot URL; staging can use `/users-guide/next/`. Do not ship an app link
-   to a guide that has not been published.
+6. Keep app help links on the stable guide URL during release promotion. Put the
+   exact snapshot URL in the release notes so readers can return to that version.
+   If the app needs a version-specific help link, publish and verify the target
+   guide before building the app candidate. See the coordinated release protocol
+   in [AGENTS.md](../AGENTS.md#coordinated-skope-releases).
 
 The stable entry point rejects preview pointers and release/page mismatches.
 Frozen-content checks reject accidental edits to released guide bodies. A

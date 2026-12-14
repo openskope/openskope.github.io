@@ -9,9 +9,10 @@ The static website is authoritative for reusable project content and styling in
 - `application-policy.json`: citation guidance and application terms
 - `CITATION.cff`: canonical SKOPE application citation metadata
 
-The initial credits and policy wording were preserved from `skopeui`; citation
-metadata retains its existing release, authors and DOI. Edit these sources here,
-not consumer copies. `CITATION.cff` describes the application, not this website.
+The initial credits and policy wording came from `skopeui`. The shared
+`CITATION.cff` describes the SKOPE application. Its Zenodo concept DOI
+identifies the application across releases, and `repository-artifact` links to
+the exact GitHub release. Edit the shared sources here.
 The original font choice remains Source Sans 3 across both repositories.
 
 The repository-root `CITATION.cff` is a regular, generated copy for GitHub's
