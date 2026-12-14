@@ -19,6 +19,15 @@ A key project effort is [PaleoCAR]({{< relref "/paleocar" >}} "Paleoenvironmenta
 
 <a title="Risk Landscapes" href='{{< relref "/risk-landscapes" >}}'>Risk Landscapes</a> use high spatial resolution temperature and precipitation data (both historic and prehistoric--from PaleoCAR) to assess the spatial distribution, through time of the local risk of crop failure from runoff and dry farming technologies.
 
+## Python notebook examples
+
+Use the SKOPE API to plot annual precipitation near Chaco. Export the values, request parameters, and dataset release details to CSV.
+
+- [Jupyter notebook](https://github.com/openskope/skope-api/blob/main/docs/notebooks/chaco-extraction.ipynb)
+- [Marimo demo](https://github.com/openskope/skope-api/blob/main/docs/notebooks/chaco_marimo.py)
+
+[Set up and run either notebook](https://github.com/openskope/skope-api/blob/main/docs/notebooks/README.md).
+
 ## More environmental data resources
 
 [Browse web-accessible environmental data and climate reconstruction resources]({{< relref "/environmental-data-resources" >}}).
