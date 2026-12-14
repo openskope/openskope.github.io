@@ -33,9 +33,12 @@ and report the final wording, checks and commit ID. Leave publication to me.
 - `/users-guide/` always renders the latest **published guide**, from one frozen
   release source. Existing anchors and `/skope-users-guide/` continue working.
 - `/users-guide/v2023.10/` is the fixed snapshot for the released 2023 interface.
-- `/users-guide/v2026.12/` is the current guide for the deployed app. The December
-  guide uses the planned release number ahead of the app tag and pins the
-  verified production commit. The former preview URL `/users-guide/next/` redirects here.
+- `/users-guide/v2026.12/` is the current guide for the December 2026 release.
+  The [app](https://github.com/openskope/skopeui/releases/tag/v2026.12) and
+  [API](https://github.com/openskope/skope-api/releases/tag/v2026.12) releases
+  were published on December 12, 2026, and passed QA in staging and production.
+  The guide pins the tagged app commit, `c9fea417016fd705c8fc3c7ba9684cc7830db42d`.
+  The former preview URL `/users-guide/next/` redirects to this guide.
 
 On 2026-12-11 the production footer identified UI commit
 `93921329e3ce39a4e92d934b38fd1a78e9358ea0`, an untagged descendant of
