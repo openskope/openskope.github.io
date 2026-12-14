@@ -6,18 +6,16 @@ when a component must remain behind. Use container Make targets throughout.
 
 ## Automated checks and security alerts
 
-`.github/dependabot.yml` checks npm, Go modules, Docker images and GitHub Actions
-on Monday and Friday at 09:00 `America/Phoenix` (3- and 4-day gaps). Review PRs
-using the procedure below; retain human approval before merging and publishing.
-Hugo version files, generated workspace metadata and cross-file version/digest
-alignment still require operator review.
+Renovate opens routine update PRs on Mondays from 00:00 to 06:00
+`America/Phoenix`. It groups minor and patch updates to the root npm packages,
+and groups GitHub Actions minor, patch and digest updates. Routine npm releases
+have a three-day minimum age. Review major updates individually. Upgrade Hugo
+and Docsy manually using the procedure below, including regenerating the Hugo
+npm workspace as needed. Retain human approval before merging and publishing.
 
-Leave `cooldown` unset. As of 2026-11-24, GitHub's documented default is a
-[3-day minimum release age](https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference#cooldown)
-for routine version updates. The next Monday/Friday check after eligibility can
-propose the release, typically about 3–7 days after publication before operator
-review, subject to successful resolution and available PR capacity. Security
-updates bypass this cooldown. Recheck the upstream default during maintenance.
+`.github/dependabot.yml` disables routine version PRs. Dependabot security
+updates and alerts are controlled in GitHub's repository settings and operate
+independently of Renovate's schedule.
 
 Activate and verify notifications separately from this YAML file:
 
@@ -86,7 +84,7 @@ maintenance: these checks do not cover all container packages or host software.
    from deployed state. Merge only after operator approval: successful `main`
    builds publish once `PAGES_ENABLED=true`.
 
-For a Dependabot PR, reconcile related pins and generated metadata using the same
-steps. An npm PR or a successful render does not establish compatibility of local
+For an automated dependency PR, reconcile related pins and generated metadata
+using the same steps. An npm PR or a successful render does not establish compatibility of local
 overrides. Major upgrades require deliberate review. See the README for Pages
 activation, custom domain and recovery; no dependency target publishes directly.
