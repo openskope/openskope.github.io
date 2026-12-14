@@ -101,6 +101,52 @@ Do not push, publish, change DNS or activate repository settings without the
 user's authorization. Ask before changing published URLs, scientific claims,
 major dependency versions or resolving substantive content ambiguities.
 
+## Coordinated SKOPE releases
+
+Use this sequence when the UI and API ship as a pair. Routine compatible service
+and dataset deployments can follow their own runbooks.
+
+1. **Plan.** Name a release owner and use one release issue or PR as the record.
+   Agree on the CalVer (`vYYYY.MM`, with a numeric patch suffix when needed),
+   intended publication date, scope, QA owners, and rollback pair. Check both
+   GitHub repositories for existing tags and releases before reserving a version.
+2. **Prepare citations and the guide.** Update `shared/web/CITATION.cff` and run
+   `make citation-sync`. Review names and ORCIDs, including Manuela Vanegas Ferro
+   (`0000-0002-9165-0783`). Use the planned CalVer and publication date, link the
+   matching UI release, and use a verified software concept DOI until a DOI is
+   available for the exact version. Make the reviewed citation commit reachable
+   on the canonical website remote before the UI imports it. Use a release-prep
+   branch while the website's `main` would publish the draft. Preserve the
+   pinned commit in `main` history or retain a durable remote ref if the PR is
+   squash-merged or rebased. Prepare the guide on the branch and keep the
+   current guide pointer on the public site.
+3. **Freeze and qualify the candidate.** Follow the
+   [API](https://github.com/openskope/skope-api/blob/main/AGENTS.md) and
+   [UI](https://github.com/openskope/skopeui/blob/main/AGENTS.md) release steps.
+   Record both full source SHAs, CI runs and attempts, runtime image identities,
+   dataset release IDs, website bundle SHA, staging QA evidence, and rollback
+   artifacts. Run staging QA against the merged revisions and artifacts chosen
+   for promotion. Changes to source, images, or dataset pins require a fresh
+   decision and validation of the affected checks against the new candidate.
+4. **Promote and verify.** With deployment authorization, promote that candidate
+   using the retained CI artifacts. Verify deployed revisions and run production
+   smoke checks on the paired services. Record staging QA and production checks
+   separately, with dates, results, and any approved exceptions. Stop publication
+   on failure and use the recorded rollback procedure.
+5. **Publish.** After sign-off and publication authorization, tag the exact
+   production-verified commits and publish the paired GitHub releases with links
+   to each other. If the version or publication date changes
+   before tagging, update the citations, refresh the UI pin, and validate the
+   replacement artifacts. Keep published tags fixed. Land metadata-only
+   corrections as follow-ups or use a new patch release for corrected archives.
+6. **Publish the guide.** Pin the verified UI tag's full SHA in `hugo.yaml`,
+   verify the guide checksum, and advance `guide_latest_released`. Publish the
+   guide and shared citation together. Check the stable and versioned guide URLs
+   and the citation download, then link the guide snapshot from both release
+   notes and the release record. Keep older guide snapshots available. See
+   [guide versioning](docs/user-guide-versioning.md) and
+   [shared web assets](docs/footer.md) for the mechanics.
+
 ## Commits and handoff
 
 Use Conventional Commits with imperative subjects of at most 72 characters.

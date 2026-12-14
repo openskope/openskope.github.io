@@ -90,14 +90,17 @@ it. No app checkout, runtime fetch or app build is required by the website.
 3. Add a Docsy `params.versions` entry with the version key, full `app_revision`,
    permanent URL, `guide_page` and `content_sha256`. The checksum covers the
    Markdown body after front matter, with surrounding whitespace trimmed.
-4. After review, advance `guide_latest_released`. The stable URL now renders
-   that frozen body; old snapshot URLs keep their previous content. Update the
-   preview entry for the next development build independently.
+4. After guide review and production verification of the coordinated release,
+   advance `guide_latest_released`. The stable URL now renders that frozen body.
+   Old snapshot URLs keep their previous content. Update the preview entry for
+   the next development build independently.
 5. Run `make check`, a subpath render/site check, and desktop/mobile browser
    checks of the native dropdown, deep links and both release/preview content.
-6. After guide publication, pin the matching app release's help links to its
-   snapshot URL; staging can use `/users-guide/next/`. Do not ship an app link
-   to a guide that has not been published.
+6. Keep app help links on the stable guide URL during release promotion. Put the
+   exact snapshot URL in the release notes so readers can return to that version.
+   If the app needs a version-specific help link, publish and verify the target
+   guide before building the app candidate. See the coordinated release protocol
+   in [AGENTS.md](../AGENTS.md#coordinated-skope-releases).
 
 The stable entry point rejects preview pointers and release/page mismatches.
 Frozen-content checks reject accidental edits to released guide bodies. A
