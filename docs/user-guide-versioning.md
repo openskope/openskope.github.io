@@ -32,7 +32,7 @@ and report the final wording, checks and commit ID. Leave publication to me.
 
 - `/users-guide/` always renders the latest **published guide**, from one frozen
   release source. Existing anchors and `/skope-users-guide/` continue working.
-- `/users-guide/v2023.10/` is the fixed snapshot for the released 2023 interface.
+- `/users-guide/v2023.10/` is the guide for the October 2023 release.
 - `/users-guide/v2026.12/` is the current guide for the December 2026 release.
   The [app](https://github.com/openskope/skopeui/releases/tag/v2026.12) and
   [API](https://github.com/openskope/skope-api/releases/tag/v2026.12) releases
@@ -107,6 +107,10 @@ Frozen-content checks reject accidental edits to released guide bodies. A
 necessary correction requires an explicit checksum update and an errata note
 explaining it in Git; do not silently refresh an old screenshot in place.
 Scientific changes require scientific review, independently of UI documentation.
+
+The v2026.12 wording revision follows the explanatory style of the September
+29, 2023 guide. It clarifies the map, analysis, and download instructions and
+links the version notice to the app release notes.
 
 Sources: [Docsy versioning](https://www.docsy.dev/docs/content/versioning/) and
 [Hugo RenderShortcodes](https://gohugo.io/methods/page/rendershortcodes/).

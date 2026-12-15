@@ -125,7 +125,7 @@ An inline icon {{< legacy-image src="wp-content/uploads/fixture.png" alt="" widt
     def test_released_guide_includes_one_frozen_snapshot_with_native_anchors(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
-            for directory in ('content/users-guide', 'content/guide-versions/v2023.10', 'content/guide-versions/next', 'layouts/shortcodes', 'layouts/partials/skope', 'data'):
+            for directory in ('content/users-guide', 'content/guide-versions/v2023.10', 'content/guide-versions/next', 'layouts/shortcodes', 'layouts/partials/skope', 'data', 'i18n'):
                 (root / directory).mkdir(parents=True)
             for name in ('released-guide', 'guide-version', 'guide-version-menu'):
                 shutil.copyfile(ROOT / f'layouts/shortcodes/{name}.html', root / f'layouts/shortcodes/{name}.html')
@@ -133,6 +133,7 @@ An inline icon {{< legacy-image src="wp-content/uploads/fixture.png" alt="" widt
             shutil.copyfile(ROOT / 'layouts/partials/skope/guide-version-menu.html', root / 'layouts/partials/skope/guide-version-menu.html')
             # Stub only the upstream renderer: the real Docsy dropdown is browser-tested.
             (root / 'layouts/partials/navbar-version-selector.html').write_text('{{ range .Site.Params.versions }}<a href="{{ .url }}">{{ .name | default .version }}</a>{{ end }}')
+            (root / 'i18n/en.yaml').write_text('toc_on_this_page: On this page\n')
             shutil.copyfile(ROOT / 'content/guide-versions/_index.md', root / 'content/guide-versions/_index.md')
             (root / 'hugo.yaml').write_text('baseURL: https://example.org/preview/\n')
             (root / 'layouts/single.html').write_text('{{ .Content }}{{ .TableOfContents }}')
@@ -158,7 +159,11 @@ An inline icon {{< legacy-image src="wp-content/uploads/fixture.png" alt="" widt
                 for destination in ('/preview/users-guide/', '/preview/users-guide/v2023.10/', '/preview/users-guide/next/'):
                     self.assertIn('href="' + destination + '"', output)
                 self.assertIn('<h2 id="select-area">Select Area</h2>', output)
-                self.assertIn('href="#select-area"', output)
+                mobile = output.split('<details class="skope-guide-outline d-xl-none">', 1)[1].split('</details>', 1)[0]
+                self.assertIn('<summary>On this page</summary>', mobile)
+                self.assertIn('<nav aria-label="On this page">', mobile)
+                self.assertIn('href="#select-area"', mobile)
+                self.assertEqual(output.count('id="TableOfContents"'), 1)
             preview = (root / 'public/users-guide/next/index.html').read_text()
             self.assertIn('Staging preview', preview)
             self.assertIn('v2026.11.1-6-gbd11a16', preview)

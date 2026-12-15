@@ -8,5 +8,6 @@ description: Current and archived SKOPE user guides.
 
 {{< guide-version-menu >}}
 
-Choose documentation matching the SKOPE interface you are using. The
-[latest released guide]({{< relref "/users-guide" >}}) keeps a stable address. Select a version to open its permanent snapshot.
+If you use SKOPE at app.openskope.org, start with the
+[current user guide]({{< relref "/users-guide" >}}). To find instructions for an
+older version, choose it from the menu.
