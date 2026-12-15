@@ -137,3 +137,11 @@ a:focus-visible, button:focus-visible { outline: 3px solid $link-color; outline-
 .skope-guide-version .skope-guide-version-selector { margin-bottom: 0; }
 .skope-guide-version-selector .td-version-menu__title { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: .5rem .75rem; border: 1px solid $primary; border-radius: .25rem; color: $primary; background: #fff; text-decoration: none; }
 .skope-guide-version-selector .td-version-menu__title:hover { background: $gray-100; text-decoration: underline; text-underline-offset: .2em; }
+
+.skope-guide-outline { margin-block: 0 1.5rem; border: 1px solid $gray-300; border-radius: .25rem; }
+.skope-guide-outline summary { min-height: 44px; padding: .625rem 1rem; cursor: pointer; font-weight: 600; }
+.skope-guide-outline summary:focus-visible { outline: 3px solid $link-color; outline-offset: 2px; }
+.skope-guide-outline nav { padding: 0 .5rem .5rem; }
+.skope-guide-outline ul { list-style: none; margin: 0; padding: 0; }
+.skope-guide-outline ul ul { padding-inline-start: 1rem; }
+.skope-guide-outline a { display: block; min-height: 44px; padding: .5rem; }

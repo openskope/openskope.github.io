@@ -22,7 +22,7 @@ params:
       url: /users-guide/v2026.12/
       guide_page: /guide-versions/v2026.12
       app_revision: c9fea417016fd705c8fc3c7ba9684cc7830db42d
-      content_sha256: ca8a675e0122e458c00c4010dcaa0085c848e25175fc8a795ef4035a6cd0399e
+      content_sha256: cee44d341cf7481b524666899fd9a06456899c04b58aa27810062332e5ce4f06
     - name: Production build 9392132
       kind: deployment
       version: build-9392132

@@ -19,11 +19,19 @@
   {{- else if eq (index $release 0).kind "deployment" }}
     <p><strong>Production guide</strong> · <a href="https://github.com/openskope/skopeui/tree/{{ (index $release 0).app_revision }}">SKOPE build {{ substr (index $release 0).app_revision 0 7 }}</a></p>
   {{- else }}
-    <p><strong>Guide for SKOPE {{ $version }}</strong> · released interface</p>
-    <p>This guide covers <a href="https://github.com/openskope/skopeui/tree/{{ (index $release 0).app_revision }}">app build {{ substr (index $release 0).app_revision 0 7 }}</a>.</p>
+    <p><strong>Guide for SKOPE {{ $version }}</strong></p>
+    <p><a href="https://github.com/openskope/skopeui/releases/tag/{{ $version }}">SKOPE release notes</a></p>
   {{- end }}
   {{ partial "skope/guide-version-menu.html" . }}
 </aside>
+{{- if and (not .Params.notoc) .Fragments.Headings }}
+  <details class="skope-guide-outline d-xl-none">
+    <summary>{{ i18n "toc_on_this_page" }}</summary>
+    {{/* Match the outline levels in hugo.yaml. Render fragments here so Hugo's
+         deferred .TableOfContents output cannot duplicate the desktop nav ID. */}}
+    {{ .Fragments.ToHTML 2 4 false | replaceRE `<nav id="TableOfContents">` (printf `<nav aria-label="%s">` (i18n "toc_on_this_page")) | safeHTML }}
+  </details>
+{{- end }}
 {{- if and (not $preview) (ne $version $catalog.guide_latest_released) -}}
   {{- partial "version-banner.html" (dict "Site" (dict "Params" (dict "archived_version" true "version" $version "url_latest_version" (.Site.GetPage "/users-guide").RelPermalink))) -}}
 {{- end -}}
