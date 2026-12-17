@@ -68,6 +68,8 @@ migration, styling, navigation or maintenance work. Formatting and mechanical
 URL/media repairs may preserve intent; record them in the migration review.
 Keep added navigation/context distinguishable from original prose. Later deliberate
 revisions belong in `content/` and Git history, retaining their source mappings.
+For new guides, news posts, and other website copy, follow the
+[editorial guidance](docs/editorial-voice.md) drawn from the September 2023 user guide.
 
 ## Navigation
 

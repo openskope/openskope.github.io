@@ -12,7 +12,7 @@ Install Git, Make, Docker and Docker Compose. Run from the repository root:
 
 ```sh
 make serve
-# http://localhost:1313
+# http://localhost:1314
 make stop
 ```
 
@@ -21,7 +21,7 @@ The Makefile exports the pinned `HUGO_VERSION` for every Compose command. A bare
 `docker compose logs` or a Compose UI may report that this variable is missing
 even while Hugo is running; use the Make targets to inspect the service.
 
-Use `make serve PREVIEW_PORT=1314` if another site uses port 1313. Source is mounted
+Use `make serve PREVIEW_PORT=1315` if another site uses port 1314. Source is mounted
 into the toolchain image; rebuilding the image does not bake in site content.
 `make serve` rebuilds and renews the dependency volume. Project tools run inside
 the container; no host Hugo, Go, Node, npm or Python installation is required.

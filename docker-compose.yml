@@ -7,7 +7,7 @@ services:
       args:
         HUGO_VERSION: ${HUGO_VERSION:?Run Compose through make}
     ports:
-      - "127.0.0.1:${PREVIEW_PORT:-1313}:1313"
+      - "127.0.0.1:${PREVIEW_PORT:-1314}:${PREVIEW_PORT:-1314}"
     user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
     working_dir: /src
     environment:
@@ -17,7 +17,7 @@ services:
       HUGO_SITE_REVISION: ${HUGO_SITE_REVISION:-}
       HUGO_SITE_BUILD_ID: ${HUGO_SITE_BUILD_ID:-}
     entrypoint: sh
-    command: ["-c", "exec hugo server --bind 0.0.0.0 --renderToMemory --noHTTPCache"]
+    command: ["-c", "exec hugo server --bind 0.0.0.0 --port ${PREVIEW_PORT:-1314} --renderToMemory --noHTTPCache"]
     volumes:
       - .:/src
       - /src/node_modules

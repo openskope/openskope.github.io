@@ -57,6 +57,6 @@ Follow the [v2026.12 guide]({{< relref "/guide-versions/v2026.12" >}}) from data
 
 ## Release history {#skope-release-heading}
 
-<strong>7 May 2022 </strong>A major new release of the SKOPE application was released that adds greatly expanded data analysis tools.&nbsp;&nbsp;<a href='{{< relref "/release-2022" >}}' data-type="page" data-id="711" target="_blank" rel="noreferrer noopener">Read the Announcement.</a>
+[See release announcements and recent development updates]({{< relref "/news" >}}).
 
 </section>

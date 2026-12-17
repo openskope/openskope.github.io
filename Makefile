@@ -2,7 +2,7 @@
 export HUGO_VERSION := $(shell cat HUGO_VERSION)
 export LOCAL_UID := $(shell id -u)
 export LOCAL_GID := $(shell id -g)
-export PREVIEW_PORT ?= 1313
+export PREVIEW_PORT ?= 1314
 export FONT_UPDATE_LOCK
 export DOCSY_VERSION
 export HUGO_SITE_REVISION := $(shell git rev-parse HEAD)

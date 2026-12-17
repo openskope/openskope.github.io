@@ -1,0 +1,13 @@
+{{- $posts := (.Site.GetPage "/news").RegularPages.ByDate.Reverse -}}
+{{- with .Get "limit" -}}
+  {{- $posts = first . $posts -}}
+{{- end -}}
+<ul>
+  {{- range $posts }}
+  <li>
+    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>
+    <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+    <div>{{ .Summary }}</div>
+  </li>
+  {{- end }}
+</ul>

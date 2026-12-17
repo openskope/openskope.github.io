@@ -10,11 +10,13 @@ SKOPE (Synthesizing Knowledge of Past Environments) is a National Science Founda
 
 Notably, SKOPE provides access to [PaleoCAR]({{< relref "/paleocar" >}}), which offers high-resolution (800m), retrodicted annual precipitation and temperature data for the Southwest US  and the  Living Blended Drought Atlas, which offers the Palmer Modified Drought Index (PMDI; the successor to the Palmer Drought Severity Index or PDSI) for  the contiguous 48 US states.  SKOPE also provides easy access to US elevation data through the SRTM90 elevation Model.
 
-While we have extensively tested SKOPE, this is a complex software application that is only recently completed.&nbsp; Please [notify us](mailto:skope-team@googlegroups.com) if you run into any problems or discover any bugs.&nbsp; We look forward to adding additional datasets and software improvements as time and funding allow.&nbsp;
+Use **Report a bug** in the SKOPE app to report a problem. If you cannot use the form or would like to add a dataset, [email the SKOPE team](mailto:skope-team@googlegroups.com).
 
-<mark class="has-inline-color skope-announcement"><strong>The new version of  SKOPE including many new features was released May 7, 2022.</strong></mark>
+## Latest news
 
-Please [contact us](mailto:kintigh@asu.edu) if you would like to add a dataset to SKOPE.
+{{< skope-news limit=1 >}}
+
+[All project news]({{< relref "/news" >}})
 
 </div>
 
