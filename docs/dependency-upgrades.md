@@ -13,16 +13,17 @@ have a three-day minimum age. Review major updates individually. Upgrade Hugo
 and Docsy manually using the procedure below, including regenerating the Hugo
 npm workspace as needed. Retain human approval before merging and publishing.
 
-`.github/dependabot.yml` disables routine version PRs. Dependabot security
-updates and alerts are controlled in GitHub's repository settings and operate
-independently of Renovate's schedule.
+Renovate also uses GitHub's Dependabot alerts to propose supported security
+fixes outside the routine window. Hugo, Docsy and the generated npm workspace
+still follow the manual upgrade procedure below, including for security fixes.
 
-Activate and verify notifications separately from this YAML file:
+Apply these settings to the website, API and UI repositories.
 
-1. Merge the config into the default branch. In repository **Settings → Advanced
-   Security**, verify the dependency graph, Dependabot alerts and Dependabot
-   security updates are enabled. Confirm the dependency graph lists the expected
-   manifests, and inspect **Security and quality → Dependabot** for existing alerts.
+1. In repository **Settings → Advanced Security**, keep the dependency graph
+   and Dependabot alerts enabled. Confirm the Renovate GitHub App has access to
+   the repository and read permission for Dependabot alerts. Check the dependency
+   graph for the expected manifests and review existing alerts under **Security
+   and quality → Dependabot**.
 2. In personal [notification settings](https://github.com/settings/notifications),
    enable individual Dependabot email and GitHub notifications. Also enable email
    delivery for watched repositories. A weekly digest alone is insufficient.
@@ -30,6 +31,10 @@ Activate and verify notifications separately from this YAML file:
    Confirm your account has access to its security alerts. Assign a primary and
    backup responder, verify the destination mailbox, and confirm receipt when an
    alert arrives; an enabled setting alone is not delivery evidence.
+4. Once the Renovate configuration is on the default branch and Renovate can
+   read the alerts, turn off **Dependabot security updates** in **Settings →
+   Advanced Security**. Existing Dependabot PRs may contain fixes worth keeping.
+   Review them against open alerts and Renovate PRs before closing duplicates.
 
 For multiple repositories, an organization owner can apply a
 [security configuration](https://docs.github.com/en/code-security/how-tos/secure-at-scale/configure-organization-security/establish-complete-coverage/create-custom-configuration)
@@ -38,11 +43,12 @@ existing repositories too; transferred repositories need separate attention.
 Each organization has its own configuration. Personal delivery preferences are
 account-wide; repository watch subscriptions still need verification.
 
-[Security-update PRs are advisory-triggered](https://docs.github.com/en/code-security/concepts/supply-chain-security/dependabot-pull-requests),
-independently of routine checks. Treat Critical/High alerts as immediate triage:
-check affected versions and build/runtime exposure, prioritize known exploitation,
-and validate a compatible fix before merging. If no fix is available, record the
-mitigation, owner and next review date. An alert can exist without a fix PR.
+Treat Critical/High alerts as immediate triage. Check affected versions and
+build/runtime exposure, prioritize known exploitation, and validate a compatible
+fix before merging. For alerts without a Renovate PR, including indirect npm
+dependencies that require a targeted lockfile fix, review and apply the fix
+manually. If no fix is available, record the mitigation, owner and next review
+date. See [Renovate's vulnerability alert documentation](https://docs.renovatebot.com/configuration-options/#vulnerabilityalerts).
 [Configure individual notifications](https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/manage-your-dependency-security/configure-dependabot-notifications)
 when GitHub detects a new Critical/High advisory; discovery is not guaranteed at
 the instant a CVE is published. Continue checking host/system dependencies during

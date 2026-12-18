@@ -11,7 +11,7 @@
   ],
   "updateNotScheduled": false,
   "vulnerabilityAlerts": {
-    "enabled": false
+    "enabled": true
   },
   "packageRules": [
     {
