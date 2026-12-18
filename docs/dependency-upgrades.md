@@ -54,6 +54,22 @@ when GitHub detects a new Critical/High advisory; discovery is not guaranteed at
 the instant a CVE is published. Continue checking host/system dependencies during
 maintenance: these checks do not cover all container packages or host software.
 
+### Dependency bot decision
+
+In December 2026, SKOPE chose Renovate as the sole dependency PR bot for the
+website, API and UI. Both bots covered the core package ecosystems, and running
+both meant overlapping update jobs, duplicate review and repeat CI builds.
+Renovate was already configured across all three repositories. It can update
+the API's GDAL image pin declared in a Docker build argument and group scientific
+library and release-toolchain upgrades for separate review. GitHub's Dependabot
+alerts remain the source of advisories. Dependabot can propose some indirect npm
+security fixes that Renovate cannot, so maintainers review those alerts and fix
+them manually when needed. [Renovate Dockerfile support](https://docs.renovatebot.com/modules/manager/dockerfile/) · [npm lockfile remediation](https://github.com/renovatebot/renovate/issues/46379)
+
+Decision PRs for the [website](https://github.com/openskope/openskope.github.io/pull/6),
+[API](https://github.com/openskope/skope-api/pull/96) and
+[UI](https://github.com/openskope/skopeui/pull/238).
+
 ## Pins and ordered procedure
 
 | Component | Source |
